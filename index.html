@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzles &amp; Seating Mock Test 3 – Bank PO &amp; Clerk (7 topics, 70 Q)</title>
+<meta name="description" content="70-question interactive reasoning mock test for bank PO and Clerk exams: linear, circular, square, rectangular, floor, scheduling and flat-floor puzzles with full solutions.">
+<style>
+  :root{
+    --blue:#1d4f91; --blue-d:#163d70; --blue-l:#e8f0fb;
+    --ink:#1c2430; --muted:#5b6675; --line:#d7dde6; --bg:#f3f5f8; --card:#fff;
+    --green:#1f9d55; --green-l:#e6f6ec; --red:#d64545; --red-l:#fdecec;
+    --purple:#6b46c1; --amber:#c27c0e; --grey:#9aa3af;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+  button{font:inherit;cursor:pointer}
+  a{color:var(--blue)}
+  .hidden{display:none!important}
+
+  .topbar{background:var(--blue);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .topbar h1{font-size:17px;margin:0;font-weight:600;flex:1;min-width:200px}
+  .topbar .sub{font-size:12px;opacity:.85;font-weight:400;display:block}
+  .timer{background:#fff;color:var(--blue-d);border-radius:6px;padding:5px 12px;font-weight:700;font-variant-numeric:tabular-nums;font-size:16px}
+  .timer.low{background:#ffe3e3;color:#b42318}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px}
+  .card h2{margin:0 0 10px;font-size:19px;color:var(--blue-d)}
+  .card h3{margin:16px 0 6px;font-size:15.5px}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .mode{border:2px solid var(--line);border-radius:10px;padding:16px;background:#fff;text-align:left;transition:.15s}
+  .mode:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(29,79,145,.12)}
+  .mode b{display:block;font-size:16.5px;color:var(--blue-d);margin-bottom:4px}
+  .mode .meta{font-size:13px;color:var(--muted)}
+  .mode .go{margin-top:12px;display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:6px 14px;font-weight:600;font-size:14px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:8px}
+  .rule{background:var(--blue-l);border-radius:8px;padding:10px 12px;font-size:14px}
+  .rule b{color:var(--blue-d)}
+  ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:3px 0}
+  table.hist,table.pat{border-collapse:collapse;width:100%;font-size:14px}
+  table.hist td,table.hist th,table.pat td,table.pat th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  table.pat th{background:#f1f4f8}
+  .src{font-size:12.5px;color:var(--muted)} .src a{word-break:break-all}
+
+  .exam{display:flex;flex-direction:column;height:100vh}
+  .tabs{display:flex;gap:6px;padding:8px 16px 0;background:#fff;border-bottom:1px solid var(--line)}
+  .tab{border:1px solid var(--line);border-bottom:none;background:#f1f4f8;padding:7px 14px;border-radius:8px 8px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+  .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .main{flex:1;display:grid;grid-template-columns:1fr 1fr 250px;min-height:0}
+  .pane{overflow:auto;padding:16px 18px;min-height:0}
+  .dirpane{background:#fffdf6;border-right:1px solid var(--line)}
+  .dirpane .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--amber);background:#fff3dc;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+  .dirpane h3{margin:0 0 8px;font-size:15px}
+  .dirpane p{margin:0 0 10px}
+  .pyq{font-size:12.5px;color:#7a4b00;background:#fff3dc;border:1px solid #f3d9a6;border-radius:6px;padding:6px 9px;margin:10px 0 0}
+  .qpane{background:#fff;display:flex;flex-direction:column}
+  .qhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+  .qhead b{color:var(--ink);font-size:16px}
+  .qtext{font-size:16px;margin-bottom:14px;font-weight:500;white-space:pre-line}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;text-align:left;font-size:15px}
+  .opt:hover{border-color:#9db6da;background:#f7faff}
+  .opt .l{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--grey);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.sel .l{background:var(--blue);border-color:var(--blue);color:#fff}
+  .actions{margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font-weight:600;font-size:14px}
+  .btn:hover{background:#f3f6fa}
+  .btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .btn.pri:hover{background:var(--blue-d)}
+  .btn.pur{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .btn.grn{background:var(--green);color:#fff;border-color:var(--green)}
+
+  .palpane{background:#f6f8fb;border-left:1px solid var(--line)}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .pb{position:relative;aspect-ratio:1;border-radius:6px;border:1px solid #c5ccd6;background:#fff;font-weight:700;font-size:13px;color:var(--ink);padding:0}
+  .pb.na{background:var(--red);color:#fff;border-color:var(--red)}
+  .pb.an{background:var(--green);color:#fff;border-color:var(--green)}
+  .pb.mr,.pb.ma{background:var(--purple);color:#fff;border-color:var(--purple);border-radius:50%}
+  .pb.ma::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff}
+  .pb.cur{outline:3px solid var(--amber);outline-offset:1px}
+  .sw{width:16px;height:16px;border-radius:4px;border:1px solid #c5ccd6;display:inline-block;flex:none}
+  .palsec{font-size:12.5px;font-weight:700;color:var(--blue-d);margin:12px 0 6px}
+  .submitbox{margin-top:16px} .submitbox .btn{width:100%}
+
+  .scorehero{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .ring{width:130px;height:130px;flex:none}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;flex:1}
+  .stat{background:#f6f8fb;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat .k{font-size:12px;color:var(--muted)} .stat .v{font-size:20px;font-weight:700}
+  .verdict{margin-top:14px;padding:10px 14px;border-radius:8px;font-weight:600}
+  table.res{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  table.res th,table.res td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+  table.res th{background:#f1f4f8}
+  table.res td:first-child,table.res th:first-child{text-align:left}
+  .bar{height:8px;background:#e7ebf0;border-radius:4px;overflow:hidden;min-width:60px}
+  .bar i{display:block;height:100%}
+  .tablewrap{overflow-x:auto}
+
+  .filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+  .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .setsol{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:20px;overflow:hidden}
+  .setsol > .hd{background:var(--blue-l);padding:12px 16px;font-weight:700;color:var(--blue-d)}
+  .setsol .bd{padding:14px 16px}
+  .steps{margin:6px 0 10px;padding-left:22px} .steps li{margin:4px 0}
+  .diagram{background:#fbfcfe;border:1px dashed #b9c4d3;border-radius:8px;padding:12px;margin:10px 0 4px;overflow-x:auto;text-align:center}
+  .diagram .cap{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .lin{display:inline-flex;gap:4px;align-items:flex-end}
+  .seat{min-width:44px;border:1.5px solid var(--blue);border-radius:6px;background:#fff;padding:3px 4px;font-weight:700;font-size:13.5px}
+  .seat .ar{display:block;font-size:15px;color:var(--blue)}
+  .seat .ex{display:block;font-size:10.5px;color:var(--amber);font-weight:600}
+  .seat .no{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+  .seat.unk{border-style:dashed;border-color:#b9c4d3;color:#b9c4d3;min-width:26px}
+  .qsol{border-top:1px solid var(--line);padding:12px 0}
+  .qsol .qt{font-weight:600;margin-bottom:6px;white-space:pre-line}
+  .qsol .o{padding:4px 10px;border-radius:6px;margin:3px 0;font-size:14.5px;border:1px solid transparent}
+  .qsol .o.ok{background:var(--green-l);border-color:#9fd8b5}
+  .qsol .o.bad{background:var(--red-l);border-color:#f1b0b0}
+  .qsol .why{background:#f6f8fb;border-left:3px solid var(--blue);padding:7px 10px;margin-top:6px;font-size:14px;border-radius:0 6px 6px 0}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+  .badge.c{background:var(--green-l);color:var(--green)} .badge.w{background:var(--red-l);color:var(--red)} .badge.u{background:#eef0f3;color:var(--muted)}
+  .tm{font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;z-index:50;padding:16px}
+  .modal .box{background:#fff;border-radius:12px;padding:20px 22px;max-width:440px;width:100%}
+  .modal h3{margin:0 0 10px}
+
+  .topics{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))} .topics .mode{padding:12px 14px} .topics .mode b{font-size:15.5px}
+  table.grid{border-collapse:collapse;margin:0 auto;background:#fff;font-size:14px}
+  table.grid th,table.grid td{border:1px solid #b9c4d3;padding:5px 16px;text-align:center}
+  table.grid th{background:var(--blue-l);color:var(--blue-d)} table.grid td:first-child{color:var(--muted);font-weight:600} table.grid td:not(:first-child){font-weight:700}
+  .paltoggle{display:none}
+  @media (max-width:980px){
+    .exam{height:auto;min-height:100vh}
+    .main{display:block}
+    .pane{overflow:visible}
+    .dirpane{border-right:none;border-bottom:1px solid var(--line)}
+    .palpane{border-left:none;border-top:1px solid var(--line)}
+    .paltoggle{display:inline-block}
+    .palpane.collapsed .palbody{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= START ======================= -->
+<div id="start">
+  <div class="topbar"><h1>Reasoning Mock Test 3 · Puzzles &amp; Seating Arrangement<span class="sub">7 topics · 14 puzzles · 70 questions at IBPS / SBI / RRB PO &amp; Clerk level</span></h1></div>
+  <div class="wrap">
+    <div class="card">
+      <h2>Take a full test</h2>
+      <div class="modes">
+        <button class="mode" data-mode="clerk"><b>Clerk Level</b><div class="meta">7 puzzles · 35 questions · 35 minutes</div><div class="meta">One puzzle from each topic</div><span class="go">Start Clerk test →</span></button>
+        <button class="mode" data-mode="po"><b>PO Level</b><div class="meta">7 puzzles · 35 questions · 45 minutes</div><div class="meta">One harder puzzle from each topic</div><span class="go">Start PO test →</span></button>
+        <button class="mode" data-mode="full"><b>Full Mock (Clerk + PO)</b><div class="meta">14 puzzles · 70 questions · 80 minutes</div><div class="meta">Both sections, switch freely between them</div><span class="go">Start full mock →</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Practise one topic</h2>
+      <p style="margin-top:0">Each topic has 1 Clerk puzzle and 1 PO puzzle: 10 questions in 12 minutes. The puzzles are the same ones used in the full tests, so take a full test first if you want a fair score.</p>
+      <div class="modes topics">
+        <button class="mode" data-mode="t1"><b>Linear</b><div class="meta">8 persons facing north</div><div class="meta">8 persons, north/south + city</div></button>
+        <button class="mode" data-mode="t2"><b>Circular</b><div class="meta">8 persons facing the centre</div><div class="meta">4 facing in, 4 facing out</div></button>
+        <button class="mode" data-mode="t3"><b>Square</b><div class="meta">Corners in, middles out</div><div class="meta">Same table + bank</div></button>
+        <button class="mode" data-mode="t4"><b>Rectangular</b><div class="meta">8 persons facing the centre</div><div class="meta">10 persons, mixed facing</div></button>
+        <button class="mode" data-mode="t5"><b>Floor</b><div class="meta">8 floors</div><div class="meta">8 floors + sport</div></button>
+        <button class="mode" data-mode="t6"><b>Scheduling</b><div class="meta">7 days of a week</div><div class="meta">4 months × 2 dates</div></button>
+        <button class="mode" data-mode="t7"><b>Flat-Floor</b><div class="meta">4 floors × 2 flats</div><div class="meta">4 × 2 + profession</div></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How this mock was built</h2>
+      <p style="margin-top:0">The puzzles follow patterns that coaching-site analyses report from recent bank exam shifts. The puzzles and questions are <b>original</b>; real exam questions are not copied. A computer solver checked that every puzzle has exactly one arrangement.</p>
+      <div class="tablewrap"><table class="pat">
+        <tr><th>Topic</th><th>Clerk puzzle</th><th>Pattern reported in</th><th>PO puzzle</th><th>Pattern reported in</th></tr>
+        <tr><td>Linear</td><td>8 persons facing north</td><td>IBPS Clerk Prelims, 5 Oct 2025 (S3)</td><td>8 persons, north/south + city</td><td>SBI PO Prelims 2025</td></tr>
+        <tr><td>Circular</td><td>8 persons facing the centre</td><td>IBPS Clerk Prelims, 4 Oct 2025 (S1)</td><td>4 facing in, 4 facing out</td><td>RRB PO Prelims, 22 Nov 2026 (S1)</td></tr>
+        <tr><td>Square</td><td>Corners in, middles out</td><td>IBPS Clerk Prelims, 5 Oct 2025 (S1)</td><td>Same table + bank</td><td>RRB PO Prelims, 21 Nov 2026 (S4); variable added</td></tr>
+        <tr><td>Rectangular</td><td>8 persons facing the centre</td><td>Standard practice</td><td>10 persons, mixed facing</td><td>Standard practice</td></tr>
+        <tr><td>Floor</td><td>8 floors</td><td>IBPS Clerk Prelims, 4 Oct 2025 (S1, S3)</td><td>8 floors + sport</td><td>RRB PO Prelims, 21 Nov 2026 (S4)</td></tr>
+        <tr><td>Scheduling</td><td>7 days of a week</td><td>IBPS Clerk Prelims, 5 Oct 2025 (S2)</td><td>4 months × 2 dates</td><td>IBPS Clerk Prelims, 5 Oct 2025 (S3)</td></tr>
+        <tr><td>Flat-Floor</td><td>4 floors × 2 flats</td><td>IBPS Clerk Prelims, 4 and 5 Oct 2025</td><td>4 × 2 + profession</td><td>SBI PO Prelims, 1 Aug 2026 (S1); variable added</td></tr>
+      </table></div>
+      <p style="margin:10px 0 4px;font-size:13.5px">S = shift. "Standard practice" means we did not find that pattern in the recent shift analyses we read.</p>
+      <details class="src"><summary style="cursor:pointer">Sources consulted (exam analyses)</summary>
+        <ul class="tight">
+          <li><a href="https://www.practicemock.com/blog/ibps-clerk-prelims-exam-analysis-2025/amp/" target="_blank" rel="noopener">PracticeMock – IBPS Clerk Prelims analysis, 4 and 5 Oct 2025</a></li>
+          <li><a href="https://www.practicemock.com/blog/ibps-rrb-po-exam-analysis-2026/" target="_blank" rel="noopener">PracticeMock – IBPS RRB PO Prelims analysis, Nov 2026</a></li>
+          <li><a href="https://www.pw.live/news/sbi-po-prelims-exam-analysis-2026-shift-1-2-student-reaction-good-attempts-difficulty-level" target="_blank" rel="noopener">PW – SBI PO Prelims analysis, 1 Aug 2026</a></li>
+          <li><a href="https://www.adda247.com/exams/bank/ibps-po-prelims-4th-shift-analysis-2026/" target="_blank" rel="noopener">Adda247 – IBPS PO Prelims analysis, 22 Aug 2026</a></li>
+          <li><a href="https://www.careerpower.in/blog/sbi-po-prelims-exam-analysis-16-march-2025-shift-1" target="_blank" rel="noopener">Career Power – SBI PO Prelims analysis, 16 Mar 2025</a></li>
+        </ul>
+        Note: these analyses are built from candidates' memory, and they sometimes disagree about shift-wise counts.
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>Instructions</h2>
+      <ul class="tight">
+        <li>Each puzzle has <b>5 questions</b>. The puzzle stays on screen while you answer.</li>
+        <li>Marking: <b>+1</b> for a correct answer, <b>−0.25</b> for a wrong answer, 0 for an unattempted question.</li>
+        <li><b>Save &amp; Next</b> saves your answer. Answered questions marked for review <b>are counted</b>.</li>
+        <li>The test submits itself when time runs out. You then get your score, an analysis of each puzzle, and full solutions with diagrams.</li>
+        <li>Draw each arrangement on rough paper first, exactly as you would in the exam.</li>
+      </ul>
+      <h3>Rules used in this test</h3>
+      <div class="rules">
+        <div class="rule"><b>Linear, facing north:</b> right = towards the right end. <b>Facing south:</b> right = towards the left end.</div>
+        <div class="rule"><b>Any table, facing the centre:</b> left = clockwise, right = anticlockwise.</div>
+        <div class="rule"><b>Any table, facing outside:</b> left = anticlockwise, right = clockwise.</div>
+        <div class="rule"><b>Square table:</b> corners face the centre; middles of the sides face outside.</div>
+        <div class="rule"><b>Floors:</b> floor 1 is the lowest. "Above" means any higher floor; "immediately above" means the very next floor.</div>
+        <div class="rule"><b>Flats:</b> Flat A is to the west of Flat B on every floor.</div>
+      </div>
+    </div>
+
+    <div class="card" id="histCard" style="display:none">
+      <h2>Your previous attempts</h2>
+      <div class="tablewrap"><table class="hist" id="histTable"></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= EXAM ======================= -->
+<div id="exam" class="exam hidden">
+  <div class="topbar">
+    <h1 id="examTitle">Mock Test</h1>
+    <span style="font-size:13px;opacity:.9">Time left</span>
+    <span class="timer" id="timer">00:00</span>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="main">
+    <div class="pane dirpane" id="dirPane"></div>
+    <div class="pane qpane">
+      <div class="qhead"><span><b id="qNo">Question 1</b> <span id="qSet"></span></span><span>+1 / −0.25</span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="actions">
+        <button class="btn pur" id="btnMark">Mark for Review &amp; Next</button>
+        <button class="btn" id="btnClear">Clear Response</button>
+        <button class="btn" id="btnPrev">← Previous</button>
+        <button class="btn pri" id="btnNext">Save &amp; Next</button>
+      </div>
+    </div>
+    <div class="pane palpane" id="palPane">
+      <button class="btn paltoggle" id="palToggle" style="width:100%;margin-bottom:10px">Show / hide question palette</button>
+      <div class="palbody">
+        <div class="legend">
+          <span><i class="sw" style="background:var(--green);border-color:var(--green)"></i><b id="cAn">0</b>&nbsp;Answered</span>
+          <span><i class="sw" style="background:var(--red);border-color:var(--red)"></i><b id="cNa">0</b>&nbsp;Not answered</span>
+          <span><i class="sw"></i><b id="cNv">0</b>&nbsp;Not visited</span>
+          <span><i class="sw" style="background:var(--purple);border-color:var(--purple);border-radius:50%"></i><b id="cMr">0</b>&nbsp;Marked</span>
+        </div>
+        <div id="pal"></div>
+        <div class="submitbox"><button class="btn grn" id="btnSubmit">Submit Test</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= RESULT ======================= -->
+<div id="result" class="hidden">
+  <div class="topbar"><h1 id="resTitle">Result</h1><button class="btn" id="btnHome" style="background:#fff">Home</button></div>
+  <div class="wrap">
+    <div class="card">
+      <h2>Your score</h2>
+      <div class="scorehero"><svg class="ring" viewBox="0 0 120 120" id="ring"></svg><div class="stats" id="stats"></div></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="card">
+      <h2>Analysis by puzzle</h2>
+      <div class="tablewrap"><table class="res" id="setTable"></table></div>
+      <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Look for the puzzle types with low accuracy or high time. Those are the patterns to practise next.</p>
+    </div>
+    <div class="card">
+      <h2>Solutions</h2>
+      <div class="filter" id="filter">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="w">Wrong</button>
+        <button class="chip" data-f="u">Unattempted</button>
+        <button class="chip" data-f="c">Correct</button>
+      </div>
+      <div id="solutions"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn pri" id="btnRetake">Retake this test</button>
+        <button class="btn" id="btnHome2">Choose another test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="box" id="modalBox"></div></div>
+
+<!-- ======================= QUESTION DATA ======================= -->
+<script id="data" type="application/json">
+[
+ {"id":1,"level":"clerk","topic":"Linear","title":"Linear – 8 persons facing north","pyq":"Pattern: linear row, 8 persons, all facing north. Reported in IBPS Clerk Prelims, 5 Oct 2025 (Shift 3).","dir":["Eight persons – A, B, C, D, E, F, G and H – sit in a straight row facing north, but not necessarily in the same order.","Only three persons sit between A and B. C sits second to the left of B. The number of persons sitting to the left of A is the same as the number of persons sitting to the right of G. F sits third to the right of D. E sits at one of the extreme ends of the row. E sits somewhere to the right of C."],"steps":["Number the seats 1 to 8 from the left. E is at an end and to the right of C, so E is at 8.","Left of A = right of G, so (seat of A) + (seat of G) = 9. E is at 8, so A cannot be at 1 or 8.","A and B are 4 seats apart and C is two seats left of B. Possible: A2 B6 C4 G7; A3 B7 C5 G6; A4 with B8 is out (E is at 8); A5 needs B at 1 or 9, and B at 1 leaves no seat for C ✗; A6 with B2 needs C at 0; A7 B3 C1 G2.","F is 3 seats to the right of D. A2 case: free seats 1, 3, 5 → no gap of 3 ✗. A7 case: free seats 4, 5, 6 → no gap of 3 ✗.","A3 case: free seats 1, 2, 4 → D at 1, F at 4 ✓. H takes seat 2."],"diagram":{"type":"linear","seats":[["D","N"],["H","N"],["A","N"],["F","N"],["C","N"],["G","N"],["B","N"],["E","N"]],"cap":"Left end → right end, all facing north (↑)"},"qs":[{"q":"Who sits third to the right of H?","o":["F","C","G","A","B"],"a":1,"e":"H is at 2, so third to the right is seat 5 → C."},{"q":"How many persons sit between D and G?","o":["Three","Two","Five","One","Four"],"a":4,"e":"D is at 1 and G is at 6. H, A, F and C sit between them."},{"q":"Four of the following five pairs are alike in a certain way based on their positions in the row. Which pair does not belong to the group?","o":["A – C","F – B","H – F","D – A","C – B"],"a":1,"e":"In the other four pairs, the second person sits second to the right of the first. B is third to the right of F."},{"q":"Which of the following statements is true about C?","o":["Only two persons sit to the right of C","C sits to the immediate left of F","C is an immediate neighbour of A","Only two persons sit between C and D","C sits fourth from the right end of the row"],"a":4,"e":"C is at seat 5, which is fourth from the right end. G, B and E (3 persons) sit to its right, and F is on its immediate left."},{"q":"If G and H interchange their positions, who will sit to the immediate right of H?","o":["C","E","A","B","G"],"a":3,"e":"H moves to seat 6. Its immediate right is seat 7 → B."}]},
+ {"id":2,"level":"clerk","topic":"Circular","title":"Circular – 8 persons facing the centre","pyq":"Pattern: circular seating, 8 persons, all facing inside. Reported in IBPS Clerk Prelims, 4 Oct 2025 (Shift 1).","dir":["Eight persons – A, B, C, D, E, F, G and H – sit around a circular table facing the centre, but not necessarily in the same order.","A sits opposite E. C sits second to the left of A. B sits third to the left of C. D is an immediate neighbour of A. Only two persons sit between G and H. F sits second to the right of H."],"steps":["Everyone faces the centre, so left = clockwise. Put A at seat 0 and count clockwise: E at 4, C at 2, B at 2 + 3 = 5.","Free seats: 1, 3, 6, 7. D is next to A → seat 1 or 7.","F is second to the right of H (2 seats anticlockwise). From the free seats: H3 with F1, or H1 with F7.","H1 with F7 fills both seats next to A, so D has no place ✗. So H is at 3 and F at 1.","D takes 7 and G takes 6. Between H (3) and G (6) sit E and B: two persons ✓."],"diagram":{"type":"circle","seats":[["A","c"],["F","c"],["C","c"],["H","c"],["E","c"],["B","c"],["G","c"],["D","c"]],"cap":"Seats go clockwise from A at the top. Arrows show that everyone faces the centre."},"qs":[{"q":"Who sits opposite F?","o":["G","H","D","B","E"],"a":3,"e":"F is at seat 1, so the opposite seat is 5 → B."},{"q":"Who sits third to the right of H?","o":["D","F","B","G","A"],"a":4,"e":"Right = anticlockwise. From H (3): C, F, A → A."},{"q":"How many persons sit between G and F when counted from the left of G?","o":["Three","Four","One","Two","None"],"a":3,"e":"Left of G is clockwise: D, A, then F → two persons."},{"q":"What is the position of E with respect to C?","o":["Second to the right","Third to the left","Second to the left","Immediate left","Third to the right"],"a":2,"e":"From C (2), going clockwise (left): H, then E → second to the left."},{"q":"Four of the following five pairs are alike in a certain way based on their seating positions. Which pair does not belong to the group?","o":["A – F","C – H","E – B","H – B","G – D"],"a":3,"e":"In the other four pairs, the second person is to the immediate left of the first. B is second to the left of H."}]},
+ {"id":3,"level":"clerk","topic":"Square","title":"Square table – corners in, middles out","pyq":"Pattern: square table with corners facing inside and middles facing outside. Reported in IBPS Clerk Prelims, 5 Oct 2025 (Shift 1).","dir":["Eight persons – A, B, C, D, E, F, G and H – sit around a square table. Four of them sit at the four corners and face the centre. The other four sit at the middle of the four sides and face outside (away from the centre).","A sits at the middle of one of the sides. C sits to the immediate right of A. F sits second to the left of C. B sits third to the left of F. H sits third to the left of G. D sits to the immediate right of E. D is an immediate neighbour of F. H and D face the same direction."],"steps":["Number the seats 0 to 7 clockwise, with corners even and middles odd. Corners face the centre: left = clockwise. Middles face outside: right = clockwise.","Put A at the middle seat 3. Its immediate right is clockwise → C at 4 (corner).","Second to the left of C is 4 + 2 = 6 → F. Third to the left of F is 6 + 3 = 9 → seat 1 → B.","Free seats: 0, 2, 5, 7. D is next to F (seat 5 or 7) and to the immediate right of E. D at 5 would need E at 4 or 6, which are taken ✗. So D is at 7 and E at 0.","H is third to the left of G: G2 with H5, or G5 with H2. H faces the same way as D (outside), so H is at the middle seat 5 and G is at 2."],"diagram":{"type":"square","seats":[["E","c"],["B","o"],["G","c"],["A","o"],["C","c"],["H","o"],["F","c"],["D","o"]],"cap":"Seats go clockwise from the top-left corner. Corners face the centre; middles face outside."},"qs":[{"q":"Who sits diagonally opposite E?","o":["F","G","H","A","C"],"a":4,"e":"E is at the top-left corner. The diagonally opposite corner is the bottom-right → C."},{"q":"Who sits second to the right of B?","o":["G","D","E","A","F"],"a":3,"e":"B faces outside, so right = clockwise: G, then A."},{"q":"How many persons sit between D and G when counted from the right of D?","o":["Three","One","Four","None","Two"],"a":4,"e":"D faces outside, so right = clockwise: E, B, then G → two persons."},{"q":"Which of the following statements is true?","o":["H sits to the immediate right of F","G faces outside","C sits second to the right of G","B sits opposite D","A sits opposite H"],"a":0,"e":"F faces the centre, so its right is anticlockwise → H ✓. G is at a corner and faces the centre. C is second to the left of G. B is opposite H, and A is opposite D."},{"q":"Four of the following five are alike in a certain way based on their seating positions. Which one does not belong to the group?","o":["H","E","G","C","F"],"a":0,"e":"E, G, C and F sit at corners and face the centre. H sits at the middle of a side and faces outside."}]},
+ {"id":4,"level":"clerk","topic":"Rectangular","title":"Rectangular table – 8 persons facing the centre","pyq":"Standard practice pattern: we did not find a rectangular table in the recent shift analyses we read, but it uses the same skills as the square table.","dir":["Eight persons – A, B, C, D, E, F, G and H – sit around a rectangular table facing the centre. Three persons sit on each of the two longer sides and one person sits on each of the two shorter sides. Each person on a longer side sits exactly opposite a person on the other longer side, and the two persons on the shorter sides sit opposite each other.","E sits on one of the shorter sides. B sits second to the left of E. G sits opposite B. A sits third to the right of B. H sits opposite A. D sits to the immediate right of F. C is an immediate neighbour of G."],"steps":["Number the seats clockwise: 0, 1, 2 on the top side, 3 on the right side, 4, 5, 6 on the bottom side (right to left), 7 on the left side. Everyone faces the centre, so left = clockwise.","Put E at 3. Second to its left is seat 5 → B (middle of the bottom side). G is opposite B → seat 1.","Third to the right of B is 5 − 3 = 2 → A. H is opposite A → seat 4.","Free seats: 0, 6, 7. D is to the immediate right of F (one seat anticlockwise): F7 with D6, or F0 with D7.","C is next to G (seat 1), so C must be at 0. That leaves F at 7 and D at 6 ✓."],"diagram":{"type":"rect","side":3,"seats":[["C","c"],["G","c"],["A","c"],["E","c"],["H","c"],["B","c"],["D","c"],["F","c"]],"cap":"Seats go clockwise from the top-left. Everyone faces the centre."},"qs":[{"q":"Who sits opposite D?","o":["G","C","A","F","H"],"a":1,"e":"D is at the left end of the bottom side. Directly across on the top side is C."},{"q":"Who sits third to the left of A?","o":["H","B","D","G","F"],"a":1,"e":"Left = clockwise. From A: E, H, B → B."},{"q":"Which of the following groups of persons sits on the same longer side of the table?","o":["C, G and E","A, H and B","F, C and G","H, B and D","B, D and F"],"a":3,"e":"The longer sides are C–G–A and H–B–D. E and F sit on the shorter sides."},{"q":"How many persons sit between C and H when counted from the right of C?","o":["Three","Two","Four","One","Five"],"a":0,"e":"Right = anticlockwise. From C: F, D, B, then H → three persons."},{"q":"What is the position of F with respect to B?","o":["Second to the right","Second to the left","Third to the left","Immediate left","Third to the right"],"a":1,"e":"From B, going clockwise (left): D, then F → second to the left."}]},
+ {"id":5,"level":"clerk","topic":"Floor","title":"Floor – 8 persons on 8 floors","pyq":"Pattern: floor puzzle with 8 persons. Reported in IBPS Clerk Prelims, 4 Oct 2025 (Shifts 1 and 3).","dir":["Eight persons – P, Q, R, S, T, U, V and W – live on eight different floors of a building, but not necessarily in the same order. The lowermost floor is numbered 1, the floor above it is numbered 2, and so on up to the topmost floor, which is numbered 8.","P lives on an odd-numbered floor above R. The number of floors above P is the same as the number of floors below Q. Only two persons live between R and Q. Q lives immediately above W. U lives immediately below R. Only one person lives between U and V. S lives on one of the floors above T."],"steps":["Floors above P = floors below Q, so (floor of P) + (floor of Q) = 9. P is odd: P7 Q2, P5 Q4 or P3 Q6. (P1 is out because P is above R.)","R and Q are 3 floors apart. P7 Q2 → R5. P5 Q4 → R1 (R7 is above P). P3 Q6 → R3 or R9 ✗.","U is immediately below R. If R is on 1, U has no floor ✗. So P7, Q2, R5, U4.","W is immediately below Q → W1. V is two floors from U → V6 (floor 2 is taken).","Free floors: 3 and 8. S is above T → S8, T3."],"diagram":{"type":"table","head":["Floor","Person"],"rows":[["8","S"],["7","P"],["6","V"],["5","R"],["4","U"],["3","T"],["2","Q"],["1","W"]],"cap":"Floor 8 is the topmost floor."},"qs":[{"q":"Who lives on the topmost floor?","o":["P","V","T","S","R"],"a":3,"e":"S lives on floor 8."},{"q":"How many persons live between T and P?","o":["Two","Four","One","Five","Three"],"a":4,"e":"T is on 3 and P is on 7. U, R and V live between them."},{"q":"Four of the following five are alike in a certain way based on the floors they live on. Who does not belong to the group?","o":["Q","U","R","V","S"],"a":2,"e":"Q (2), U (4), V (6) and S (8) live on even-numbered floors. R lives on floor 5."},{"q":"On which floor does V live?","o":["Floor 2","Floor 5","Floor 3","Floor 6","Floor 8"],"a":3,"e":"V is two floors above U (4) → floor 6."},{"q":"If all the persons are rearranged in alphabetical order from the topmost floor to the lowermost floor, how many persons remain on their original floors?","o":["One","None","Two","Three","Four"],"a":0,"e":"New order from the top: P Q R S T U V W. Original: S P V R U T Q W. Only W (floor 1) stays."}]},
+ {"id":6,"level":"clerk","topic":"Scheduling","title":"Scheduling – 7 persons, 7 days","pyq":"Pattern: day-based puzzle. Reported in IBPS Clerk Prelims, 5 Oct 2025 (Shift 2).","dir":["Seven persons – A, B, C, D, E, F and G – attend a training session on seven different days of the same week, starting from Monday and ending on Sunday, but not necessarily in the same order.","Only two persons attend between G and C. A attends immediately after G. C attends on one of the days after A. B attends immediately after C, but not on Sunday. D attends on one of the days before G. E attends on one of the days after F."],"steps":["A is the day after G, and C is after A. With two persons between G and C, C is 3 days after G.","G on Monday ✗ (D must be before G). G on Wednesday → C on Saturday, B on Sunday ✗. G on Thursday → C on Sunday, no day left for B ✗.","So G is on Tuesday, A on Wednesday, C on Friday and B on Saturday.","D is before G → Monday. Free days: Thursday and Sunday. E is after F → F on Thursday, E on Sunday."],"diagram":{"type":"table","head":["Day","Person"],"rows":[["Monday","D"],["Tuesday","G"],["Wednesday","A"],["Thursday","F"],["Friday","C"],["Saturday","B"],["Sunday","E"]],"cap":"Monday is the first day and Sunday is the last day."},"qs":[{"q":"Who attends the training session on Thursday?","o":["A","C","F","D","B"],"a":2,"e":"F attends on Thursday."},{"q":"How many persons attend the training session after A?","o":["Three","Four","Two","Five","One"],"a":1,"e":"A attends on Wednesday. F, C, B and E attend after A."},{"q":"On which day does B attend the training session?","o":["Saturday","Friday","Thursday","Sunday","Monday"],"a":0,"e":"B is the day after C (Friday) → Saturday."},{"q":"Four of the following five pairs are alike in a certain way based on the days they attend. Which pair does not belong to the group?","o":["D – A","G – F","A – C","G – C","F – B"],"a":3,"e":"In the other four pairs, the second person attends two days after the first. C attends three days after G."},{"q":"If E and G interchange their days, who will attend immediately before E?","o":["A","D","B","F","C"],"a":1,"e":"E moves to Tuesday. The person on Monday is D."}]},
+ {"id":7,"level":"clerk","topic":"Flat-Floor","title":"Flat-Floor – 4 floors × 2 flats","pyq":"Pattern: floor and flat puzzle (4 × 2). Reported in IBPS Clerk Prelims 2025: 4 Oct (Shifts 2 and 3) and 5 Oct (Shift 2).","dir":["Eight persons – P, Q, R, S, T, U, V and W – live in a four-storey building. The lowermost floor is numbered 1 and the topmost floor is numbered 4. Each floor has two flats: Flat A, and Flat B to the east of Flat A. Flat A of floor 2 is immediately above Flat A of floor 1, and so on; the same holds for Flat B. Only one person lives in each flat.","W lives immediately above S in the same-named flat. Only one floor lies between the floors of Q and S. Q lives to the immediate east of U. R lives to the immediate west of W. R lives on an odd-numbered floor. P does not live on the lowermost floor. T lives in the same-named flat as S."],"steps":["Q is to the east of U → Q in Flat B, U in Flat A on the same floor. R is to the west of W → W in Flat B, R in Flat A on the same floor. S is immediately below W → S in Flat B.","R, and so W, is on an odd floor. W cannot be on 1 because S is below it. So W and R are on floor 3 and S is on floor 2.","One floor lies between Q and S → Q is on floor 4, with U beside Q.","T is in the same-named flat as S (Flat B) → the only free Flat B is on floor 1.","P is not on floor 1 → P is on floor 2, Flat A. V takes floor 1, Flat A."],"diagram":{"type":"table","head":["Floor","Flat A (west)","Flat B (east)"],"rows":[["4","U","Q"],["3","R","W"],["2","P","S"],["1","V","T"]],"cap":"Floor 4 is the topmost floor."},"qs":[{"q":"Who lives to the immediate west of S?","o":["V","R","U","P","T"],"a":3,"e":"S is in Flat B on floor 2. Flat A on floor 2 belongs to P."},{"q":"Where does T live?","o":["Floor 1, Flat A","Floor 2, Flat B","Floor 4, Flat B","Floor 2, Flat A","Floor 1, Flat B"],"a":4,"e":"T lives on floor 1 in Flat B."},{"q":"Who lives immediately above R in the same-named flat?","o":["Q","P","W","V","U"],"a":4,"e":"R is in Flat A on floor 3. Flat A on floor 4 belongs to U."},{"q":"Four of the following five are alike in a certain way based on the flats they live in. Who does not belong to the group?","o":["Q","W","V","S","T"],"a":2,"e":"Q, W, S and T live in Flat B. V lives in Flat A."},{"q":"Which of the following statements is true?","o":["P and R live in the same-named flat","V lives immediately below S in the same-named flat","Q lives on floor 3","W lives to the west of R","U and T live in the same-named flat"],"a":0,"e":"P and R both live in Flat A. V is in Flat A but S is in Flat B, Q is on floor 4, W is to the east of R, and U is in Flat A while T is in Flat B."}]},
+ {"id":8,"level":"po","topic":"Linear","title":"Linear – 8 persons facing north/south + city","pyq":"Pattern: linear row with north/south facing and one extra variable. Reported in SBI PO Prelims 2025.","dir":["Eight persons – P, Q, R, S, T, U, V and W – sit in a straight row. Some of them face north and the others face south. Each of them is from a different city – Agra, Delhi, Goa, Indore, Kochi, Patna, Pune and Surat – but not necessarily in the same order.","V sits second from one of the extreme ends of the row. W sits third to the right of V. The one who is from Delhi is an immediate neighbour of W. Both the immediate neighbours of W face the same direction, but opposite to the direction W faces. P, who is from Delhi, faces north. P and Q sit third to the right of each other. P sits second to the left of R. Only three persons sit between U and Q. T sits third to the right of S. The persons sitting at the two extreme ends face opposite directions.","The one who is from Agra sits second to the right of the one who is from Surat. The one who is from Patna sits at an extreme end, third to the right of the one who is from Kochi. The one who is from Goa is an immediate neighbour of the one who is from Pune, who faces north. The one who is from Indore does not sit at any extreme end."],"steps":["Number the seats 1 to 8 from the left (west). North-facing: right = higher seat. South-facing: right = lower seat.","V is at 2 or 7. V2 → W is at 5 (V faces north). V7 → W is at 4 (V faces south).","P (Delhi) faces north and sits next to W, so W faces south and both neighbours of W face north. Third to the right of P is Q, so Q = P + 3, and P is third to the right of Q only if Q faces south.","V2, W5: P at 4 → Q at 7 (P at 6 would need Q at 9 ✗). V7, W4: P at 3 → Q at 6, or P at 5 → Q at 8.","P is second to the left of R. P at 5, V7: R at 7 is taken; R at 3 would have to face south, but 3 is next to W and must face north ✗.","P at 4, Q at 7: R at 2 is taken, so R is at 6. U is four seats from Q → U3. S and T take 1 and 8, which are not 3 apart ✗. So P is at 3, Q at 6, W at 4, V at 7.","U is four seats from Q (6) → U2. R is at 1 (facing south) or 5 (facing north). If R is at 5, S and T take 1 and 8 ✗. So R is at 1 facing south. S and T take 5 and 8: either S5 facing north with T8, or S8 facing south with T5.","R (seat 1) faces south and the ends face opposite ways, so seat 8 faces north. S8 would have to face south ✗. So S is at 5 and T is at 8, both facing north. W, Q, V and R face south.","Cities: Patna is at an end, third to the right of Kochi → Kochi 5 with Patna 8, or Kochi 4 with Patna 1. Agra is second to the right of Surat: Surat 2 or 6 → Agra 4, Surat 4 → Agra 2, Surat 5 → Agra 7, or Surat 7 → Agra 5.","Kochi 4 with Patna 1 allows only 5 and 7 for Surat and Agra, leaving 2, 6 and 8. No two of these are adjacent for Goa and Pune ✗. So Kochi is 5 and Patna is 8.","Surat 2 (Agra 4) or Surat 4 (Agra 2) leaves 1, 6, 7: Goa and Pune would take 6 and 7, putting Indore at the end ✗. So Surat is 6 and Agra is 4. Goa and Pune take 1 and 2; Pune faces north → U is from Pune and R is from Goa. Indore is 7."],"diagram":{"type":"linear","seats":[["R","S","Goa"],["U","N","Pune"],["P","N","Delhi"],["W","S","Agra"],["S","N","Kochi"],["Q","S","Surat"],["V","S","Indore"],["T","N","Patna"]],"cap":"Left end → right end. ↑ faces north, ↓ faces south."},"qs":[{"q":"Who is from Kochi?","o":["W","V","S","Q","U"],"a":2,"e":"S, at seat 5, is from Kochi."},{"q":"How many persons sit to the right of W?","o":["Four","Two","Five","One","Three"],"a":4,"e":"W is at 4 and faces south, so its right is towards seat 1: P, U and R → three persons."},{"q":"Who sits second to the left of the one who is from Surat?","o":["W","T","V","S","P"],"a":1,"e":"Q (Surat) is at 6 and faces south, so left is towards seat 8: V, then T."},{"q":"Which of the following statements is/are true?\nI. V is from Indore.\nII. U and T face the same direction.\nIII. The one who is from Goa sits fourth to the right of S.","o":["Only II and III","Only I and III","Only I and II","All I, II and III","Only II"],"a":2,"e":"I is true. II is true: both face north. III is false: the person from Goa is to the left of S."},{"q":"Four of the following five are alike in a certain way based on the direction they face. Who does not belong to the group?","o":["R","W","U","Q","V"],"a":2,"e":"R, W, Q and V face south. U faces north."}]},
+ {"id":9,"level":"po","topic":"Circular","title":"Circular – 8 persons, 4 facing in and 4 facing out","pyq":"Pattern: circular seating, 8 persons, 4 facing inside and 4 facing outside. Reported in RRB PO Prelims, 22 Nov 2026 (Shift 1).","dir":["Eight persons – P, Q, R, S, T, U, V and W – sit around a circular table. Four of them face the centre and the other four face outside (away from the centre).","Q sits third to the right of T. W sits to the immediate right of Q. W and Q face opposite directions, whereas W and T face the same direction. R, who faces the centre, sits second to the right of Q. R and T face opposite directions. P sits third to the right of V. S is not an immediate neighbour of P. V and S face the same direction. P and Q face the same direction."],"steps":["Facing the centre: right = anticlockwise. Facing outside: right = clockwise.","Directions first: R faces the centre → T faces outside → W faces outside → Q faces the centre. P faces the same way as Q → P faces the centre.","Number the seats clockwise and put T at 1. T faces outside, so Q is at 1 + 3 = 4. Q faces the centre, so W is at 3 and R is at 2.","Four face the centre: R, Q and P are three. V and S face the same way, so they must both face outside (otherwise there would be five). U is the fourth person facing the centre.","Free seats: 0, 5, 6, 7. P is third to the right of V, who faces outside (3 seats clockwise). V5 → P at 0 ✓. V0 → 3, V6 → 1 and V7 → 2 are all taken ✗.","S is not next to P (seat 0), so S is not at 7 → S is at 6 and U is at 7."],"diagram":{"type":"circle","seats":[["P","c"],["T","o"],["R","c"],["W","o"],["Q","c"],["V","o"],["S","o"],["U","c"]],"cap":"Seats go clockwise from P at the top. Blue faces the centre; amber faces outside."},"qs":[{"q":"Who sits opposite T?","o":["S","V","Q","U","W"],"a":1,"e":"T is at seat 1, so the opposite seat is 5 → V."},{"q":"Who sits second to the left of S?","o":["V","P","U","Q","W"],"a":3,"e":"S faces outside, so left = anticlockwise: V, then Q."},{"q":"How many persons sit between U and R when counted from the right of U?","o":["Two","Three","One","Five","Four"],"a":4,"e":"U faces the centre, so right = anticlockwise: S, V, Q, W, then R → four persons."},{"q":"Which of the following groups of persons faces outside?","o":["P, R, Q and U","T, W, U and S","T, W, V and S","T, V, Q and S","R, W, V and S"],"a":2,"e":"T, W, V and S face outside. P, R, Q and U face the centre."},{"q":"Which of the following statements is/are true?\nI. P sits to the immediate right of T.\nII. S sits to the immediate right of V.\nIII. W sits third to the left of S.","o":["Only II and III","Only I and II","Only I and III","All I, II and III","Only II"],"a":0,"e":"I is false: T faces outside, so its right is R. II is true: V faces outside, so its right is clockwise → S. III is true: left of S is V, Q, W."}]},
+ {"id":10,"level":"po","topic":"Square","title":"Square table – 8 persons + bank","pyq":"Pattern: square table, 8 persons, 4 facing inside and 4 outside. Reported in RRB PO Prelims, 21 Nov 2026 (Shift 4). The bank variable is added here to raise the level.","dir":["Eight persons – P, Q, R, S, T, U, V and W – sit around a square table. Four of them sit at the four corners and face the centre. The other four sit at the middle of the four sides and face outside (away from the centre). Each of them works in a different bank – SBI, PNB, BOB, BOI, IOB, UCO Bank, Canara Bank and Union Bank – but not necessarily in the same order.","The one who works in SBI sits at the middle of one of the sides. P sits to the immediate right of the one who works in SBI. Only two persons sit between P and Q, when counted from one of the sides of P. The one who works in Canara Bank sits to the immediate right of Q. T, who works in BOI, sits second to the left of Q. W, who works in BOB, is an immediate neighbour of both T and Q. S sits opposite W. U sits second to the right of S. R does not work in SBI.","The one who works in UCO Bank sits third to the right of the one who works in Union Bank. The one who works in PNB faces the centre, whereas the one who works in Union Bank faces outside. Q does not work in Union Bank."],"steps":["Number the seats 0 to 7 clockwise, with corners even (facing the centre, right = anticlockwise) and middles odd (facing outside, right = clockwise).","Put the SBI person at the middle seat 1. The immediate right is clockwise → P at 2. Two persons between P and Q → Q at 5 or 7.","Q at 7: T (second to the left, anticlockwise) is at 5, W is between them at 6, and S opposite W is at 2, which is P’s seat ✗.","So Q is at 5: Canara is at 6, T (BOI) is at 3, W (BOB) is at 4 and S is at 0.","U is second to the right of S (faces the centre, anticlockwise) → seat 6, so U works in Canara Bank. Seats 1 and 7 are left for R and V. R does not work in SBI → R7, V1 (SBI).","Banks left: PNB, IOB, UCO, Union for seats 0, 2, 5, 7. Union faces outside and is not Q → seat 7 (R).","UCO is third to the right of Union: 7 + 3 = 10 → seat 2 (P). PNB faces the centre → seat 0 (S). Q works in IOB."],"diagram":{"type":"square","seats":[["S","c","PNB"],["V","o","SBI"],["P","c","UCO"],["T","o","BOI"],["W","c","BOB"],["Q","o","IOB"],["U","c","Canara"],["R","o","Union"]],"cap":"Seats go clockwise from the top-left corner. Corners face the centre; middles face outside."},"qs":[{"q":"Who works in PNB?","o":["S","P","Q","U","R"],"a":0,"e":"S, at a corner, works in PNB."},{"q":"What is the position of T with respect to V?","o":["Second to the left","Third to the right","Immediate right","Second to the right","Third to the left"],"a":3,"e":"V faces outside, so right = clockwise: P, then T → second to the right."},{"q":"In which bank does the person sitting third to the left of U work?","o":["SBI","PNB","Union Bank","UCO Bank","BOI"],"a":0,"e":"U faces the centre, so left = clockwise: R, S, V → V works in SBI."},{"q":"Which of the following combinations is correct?","o":["Q – Canara Bank – Middle of a side","R – Union Bank – Middle of a side","P – PNB – Corner","T – BOI – Corner","V – UCO Bank – Middle of a side"],"a":1,"e":"R works in Union Bank and sits at the middle of a side. Q works in IOB, P in UCO Bank, V in SBI, and T sits at the middle of a side."},{"q":"How many persons sit between the one who works in UCO Bank and the one who works in IOB, when counted from the right of the one who works in UCO Bank?","o":["Two","Four","Three","One","Five"],"a":1,"e":"P (UCO Bank) faces the centre, so right = anticlockwise: V, S, R, U, then Q → four persons."}]},
+ {"id":11,"level":"po","topic":"Rectangular","title":"Rectangular table – 10 persons, mixed facing","pyq":"Standard practice pattern: we did not find a rectangular table in the recent shift analyses we read. Mixed inside/outside facing is common in PO circular and square sets.","dir":["Ten persons – A, B, C, D, E, F, G, H, J and K – sit around a rectangular table. Four persons sit on each of the two longer sides and one person sits on each of the two shorter sides. Each person on a longer side sits exactly opposite a person on the other longer side, and the two persons on the shorter sides sit opposite each other. Five of them face the centre and the other five face outside (away from the centre).","H and E sit on the shorter sides and both face the centre. B sits to the immediate left of H. A sits third to the left of B. J sits opposite A, and both face the same direction. C sits to the immediate left of J. D sits third to the right of C. E sits to the immediate left of D. K sits second to the left of F. F and D face the same direction. K and D face opposite directions."],"steps":["Number the seats clockwise: 0 to 3 on the top side, 4 on the right side, 5 to 8 on the bottom side (right to left), 9 on the left side. Facing the centre: left = clockwise. Facing outside: left = anticlockwise.","Put H at 4 and E at 9, both facing the centre. B is to the immediate left of H → seat 5.","A is third to the left of B: seat 2 if B faces outside, or seat 8 if B faces the centre.","If A is at 8: J is opposite at 0. C is to the immediate left of J → seat 1 (seat 9 is E). D is third to the right of C → seat 4 (H) or seat 8 (A) ✗.","So A is at 2, B faces outside and J is opposite A at 6. C is to the immediate left of J → 7 if J faces the centre, or 5 (taken) ✗. So J is at 6 facing the centre, A faces the centre and C is at 7.","D is third to the right of C: seat 4 (taken) or seat 10 → 0. So C faces outside and D is at 0. E (9) is to the immediate left of D → D faces outside.","F faces the same way as D (outside), and K is second to its left (anticlockwise). Free seats: 1, 3, 8 → F3, K1. G is at 8.","K is opposite in direction to D → K faces the centre. Facing the centre: H, E, A, J and K = five. So G faces outside."],"diagram":{"type":"rect","side":4,"seats":[["D","o"],["K","c"],["A","c"],["F","o"],["H","c"],["B","o"],["J","c"],["C","o"],["G","o"],["E","c"]],"cap":"Seats go clockwise from the top-left. Blue faces the centre; amber faces outside."},"qs":[{"q":"Who sits opposite F?","o":["J","C","B","G","H"],"a":2,"e":"F is at the right end of the top side. Directly across on the bottom side is B."},{"q":"How many persons sitting on the same longer side as D (including D) face outside?","o":["Two","One","Three","Four","None"],"a":0,"e":"That side has D, K, A and F. D and F face outside."},{"q":"Who sits second to the right of G?","o":["E","J","C","D","K"],"a":3,"e":"G faces outside, so right = clockwise: E, then D."},{"q":"Which of the following statements is/are true?\nI. K sits opposite C.\nII. G and J face the same direction.\nIII. E sits to the immediate right of G.","o":["Only I and III","Only I and II","Only II and III","All I, II and III","Only II"],"a":0,"e":"I is true. II is false: G faces outside and J faces the centre. III is true: G faces outside, so its right is clockwise → E."},{"q":"What is the position of H with respect to C?","o":["Third to the right","Second to the left","Third to the left","Fourth to the right","Second to the right"],"a":2,"e":"C faces outside, so left = anticlockwise: J, B, H → third to the left."}]},
+ {"id":12,"level":"po","topic":"Floor","title":"Floor – 8 floors + sport","pyq":"Pattern: floor puzzle with an extra variable. Reported in RRB PO Prelims, 21 Nov 2026 (Shift 4, 7 floors + variable).","dir":["Eight persons – A, B, C, D, E, F, G and H – live on eight different floors of a building. The lowermost floor is numbered 1, the floor above it is numbered 2, and so on up to the topmost floor, which is numbered 8. Each of them likes a different sport – Badminton, Chess, Cricket, Football, Golf, Hockey, Kabaddi and Tennis – but not necessarily in the same order.","A, who likes Tennis, lives on an even-numbered floor above floor 4. Only three persons live between A and the one who likes Kabaddi. H, who likes Cricket, lives immediately below A. D lives immediately below the one who likes Cricket. Only three persons live between C and D. B lives immediately above the one who likes Kabaddi. The number of floors above F is the same as the number of floors below G. F lives on one of the floors above H.","Only two persons live between the one who likes Hockey and the one who likes Football. The one who likes Golf lives immediately below the one who likes Football. E likes neither Hockey nor Chess."],"steps":["A is on floor 6 or 8.","A on 8: Kabaddi 4, H (Cricket) 7, D 6, C 2, B 5. F, G and E take 1, 3 and 4. We need (floor of F) + (floor of G) = 9, which is impossible with these floors ✗.","A on 6: Kabaddi 2, H (Cricket) 5, D 4, C 8, B 3. F, G and E take 1, 2 and 7. F + G = 9 → 7 and 2. F is above H (5) → F7, G2 (Kabaddi), E1.","Sports left: Badminton, Chess, Football, Golf, Hockey for floors 8, 7, 4, 3, 1. Golf is immediately below Football → Football 8 with Golf 7, or Football 4 with Golf 3.","Football 8 needs Hockey on 5, which is Cricket ✗. So Football is on 4 (D), Golf is on 3 (B), and Hockey is on 7 or 1.","E (floor 1) likes neither Hockey nor Chess → E likes Badminton. Hockey is on 7 (F) and Chess is on 8 (C)."],"diagram":{"type":"table","head":["Floor","Person","Sport"],"rows":[["8","C","Chess"],["7","F","Hockey"],["6","A","Tennis"],["5","H","Cricket"],["4","D","Football"],["3","B","Golf"],["2","G","Kabaddi"],["1","E","Badminton"]],"cap":"Floor 8 is the topmost floor."},"qs":[{"q":"Who likes Golf?","o":["D","E","C","F","B"],"a":4,"e":"B, on floor 3, likes Golf."},{"q":"How many persons live between C and the one who likes Football?","o":["Two","Four","One","Five","Three"],"a":4,"e":"C is on 8 and D (Football) is on 4. F, A and H live between them."},{"q":"Who lives immediately below the one who likes Hockey?","o":["C","A","H","D","B"],"a":1,"e":"F (Hockey) lives on floor 7. Floor 6 belongs to A."},{"q":"Which of the following statements is true?","o":["D likes Golf","E likes Badminton and lives on the lowest floor","F lives on an even-numbered floor","Only two persons live between H and F","G lives above B"],"a":1,"e":"E lives on floor 1 and likes Badminton. D likes Football, F is on floor 7, only A lives between H and F, and G is just below B."},{"q":"Four of the following five person–sport pairs are alike in a certain way. Which pair does not belong to the group?","o":["G – Golf","A – Tennis","H – Cricket","D – Football","C – Chess"],"a":0,"e":"The other four are correct person–sport pairs. G likes Kabaddi, not Golf."}]},
+ {"id":13,"level":"po","topic":"Scheduling","title":"Scheduling – 4 months × 2 dates","pyq":"Pattern: month and date puzzle, 8 persons, 4 months × 2 dates. Reported in IBPS Clerk Prelims, 5 Oct 2025 (Shift 3), so expect it at both Clerk and PO level.","dir":["Eight persons – P, Q, R, S, T, U, V and W – have their interviews on two different dates, the 9th and the 24th, of four different months – April, July, September and December – of the same year. Only one person has an interview on each date.","P’s interview is on the 24th of a month that has 31 days. Only two interviews are held between those of P and U. The number of interviews held before Q’s is the same as the number of interviews held after U’s. V’s interview is held immediately before P’s. S and W have their interviews in the same month, and S’s is before W’s. R’s interview is on the 24th of a month, and it is held after V’s."],"steps":["Put the 8 slots in time order: 1 = 9 Apr, 2 = 24 Apr, 3 = 9 Jul, 4 = 24 Jul, 5 = 9 Sep, 6 = 24 Sep, 7 = 9 Dec, 8 = 24 Dec. July and December have 31 days → P is in slot 4 or 8.","U is 3 slots from P. Before Q = after U, so (slot of Q) + (slot of U) = 9. V is just before P.","P8: V7, U5, Q4. S and W need a full month: April (slots 1 and 2). T and R take 3 and 6, but R must be after V (7) ✗.","P4 with U1: V3, Q8. S and W take September (5 and 6). T and R take 2 and 7. R on a 24th → slot 2, which is before V ✗.","P4 with U7: V3, Q2. S and W take September (5 and 6). T and R take 1 and 8. R on a 24th → slot 8, after V ✓. T is in slot 1."],"diagram":{"type":"table","head":["Month","9th","24th"],"rows":[["April","T","Q"],["July","V","P"],["September","S","W"],["December","U","R"]],"cap":"Read each row from left to right, then go down: that is the time order."},"qs":[{"q":"Who has an interview on 9 December?","o":["U","R","T","S","V"],"a":0,"e":"U’s interview is on 9 December."},{"q":"How many interviews are held between those of V and U?","o":["Two","Four","Three","One","Five"],"a":2,"e":"V is on 9 July and U is on 9 December. P, S and W come between them."},{"q":"When is P’s interview?","o":["24 December","9 July","24 September","24 July","24 April"],"a":3,"e":"P’s interview is on 24 July."},{"q":"Which of the following statements is/are true?\nI. S’s interview is in a month that has 30 days.\nII. Only one interview is held between those of T and V.\nIII. W’s interview is on the 9th of a month.","o":["Only II and III","Only I and III","Only I and II","All I, II and III","Only II"],"a":2,"e":"I is true: September has 30 days. II is true: only Q is between T and V. III is false: W’s interview is on 24 September."},{"q":"Four of the following five are alike in a certain way based on their interview dates. Who does not belong to the group?","o":["T","V","W","S","U"],"a":2,"e":"T, V, S and U have interviews on the 9th. W’s is on the 24th."}]},
+ {"id":14,"level":"po","topic":"Flat-Floor","title":"Flat-Floor – 4 floors × 2 flats + profession","pyq":"Pattern: floor and flat puzzle. Reported in SBI PO Prelims, 1 Aug 2026 (Shift 1) and IBPS PO Prelims, 22 Aug 2026 (Shift 4). The profession variable is added here to raise the level.","dir":["Eight persons – J, K, L, M, N, R, S and T – live in a four-storey building. The lowermost floor is numbered 1 and the topmost floor is numbered 4. Each floor has two flats: Flat A, and Flat B to the east of Flat A. Flat A of floor 2 is immediately above Flat A of floor 1, and so on; the same holds for Flat B. Only one person lives in each flat. Each of them has a different profession – Artist, Banker, Chef, Doctor, Engineer, Lawyer, Pilot and Teacher – but not necessarily in the same order.","K, who is the Teacher, lives on an even-numbered floor in Flat B. J lives immediately below the Teacher in the same-named flat. Only one floor lies between the floors of the Banker and the Teacher, and both live in the same-named flat. T lives on the same floor as J. The Pilot lives two floors above N in the same-named flat. The Engineer lives to the immediate east of L. The Pilot and the Banker live on different floors. S lives immediately above R in the same-named flat.","The Doctor lives immediately above the Chef in the same-named flat. The Doctor lives on an odd-numbered floor. J is not the Artist."],"steps":["K (Teacher) is in 4B or 2B (floor 4 or 2, Flat B). J is just below, the Banker is in the other of 4B and 2B, and T is beside J in Flat A.","Case K 2B: J 1B, Banker 4B, T 1A. The Pilot is two floors above N: in Flat A, N 2A with Pilot 4A (N 1A is taken by T). In Flat B, N 1B and N 2B are taken. So the Pilot is on floor 4 with the Banker ✗.","So K 4B, J 3B, Banker 2B, T 3A. The Pilot is two floors above N: N 2A with Pilot 4A, N 1A with Pilot 3A, or N 1B with Pilot 3B. (N 2B would make K the Pilot ✗.)","The Engineer is in Flat B with L beside them in Flat A. 4B is the Teacher, 2B is the Banker and 3B is beside T, so the Engineer is in 1B and L is in 1A. That rules out N 1A.","N 1B leaves only 4A, 2A and 2B free, so S could not be immediately above R ✗. So N is in 2A and the Pilot is in 4A. Free flats: 4A, 2B and 1B.","S is immediately above R → S 2B (Banker), R 1B (Engineer). M takes 4A (Pilot).","The Doctor is on an odd floor just above the Chef → T 3A is the Doctor and N 2A is the Chef. Artist and Lawyer are left for J and L. J is not the Artist → J is the Lawyer and L is the Artist."],"diagram":{"type":"table","head":["Floor","Flat A (west)","Flat B (east)"],"rows":[["4","M (Pilot)","K (Teacher)"],["3","T (Doctor)","J (Lawyer)"],["2","N (Chef)","S (Banker)"],["1","L (Artist)","R (Engineer)"]],"cap":"Floor 4 is the topmost floor."},"qs":[{"q":"Who is the Lawyer?","o":["J","L","T","M","R"],"a":0,"e":"J, on floor 3 in Flat B, is the Lawyer."},{"q":"Who lives immediately below the Doctor in the same-named flat?","o":["S","N","L","M","J"],"a":1,"e":"T (Doctor) is on floor 3 in Flat A. Just below is N."},{"q":"Which of the following combinations is correct?","o":["M – Teacher – Floor 4","L – Artist – Floor 2","R – Chef – Floor 1","T – Lawyer – Floor 3","S – Banker – Floor 2"],"a":4,"e":"S is the Banker on floor 2. M is the Pilot, L is on floor 1, R is the Engineer and T is the Doctor."},{"q":"Which of the following statements is/are true?\nI. R is the Engineer.\nII. The Pilot lives to the immediate west of K.\nIII. N and L live in the same-named flat.","o":["Only I and II","Only II and III","Only I and III","Only II","All I, II and III"],"a":4,"e":"All three are true: R is the Engineer, M (Pilot) is beside K on floor 4, and N and L are both in Flat A."},{"q":"What is the profession of the person who lives to the immediate west of R?","o":["Chef","Doctor","Artist","Pilot","Lawyer"],"a":2,"e":"R is in Flat B on floor 1. L, in Flat A, is the Artist."}]}
+]
+</script>
+
+<script>
+(function(){
+'use strict';
+const SETS = JSON.parse(document.getElementById('data').textContent);
+const MODES = {
+  clerk: {name:'Clerk Level', sets:[1,2,3,4,5,6,7], mins:35},
+  po:    {name:'PO Level',    sets:[8,9,10,11,12,13,14], mins:45},
+  full:  {name:'Full Mock (Clerk + PO)', sets:SETS.map(s => s.id), mins:80}
+};
+SETS.filter(s => s.level === 'clerk').forEach(s => { MODES['t' + s.id] = {name:s.topic + ' practice', sets:[s.id, s.id + 7], mins:12}; });
+const HKEY = 'puzzlesMock3History';
+const L = 'ABCDE';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S = null, tick = null;
+
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => startTest(b.dataset.mode));
+renderHistory();
+
+function renderHistory(){
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch(e) {}
+  if (!h.length) { $('histCard').style.display = 'none'; return; }
+  $('histCard').style.display = '';
+  $('histTable').innerHTML = '<tr><th>Date</th><th>Test</th><th>Score</th><th>Correct / Wrong</th><th>Time used</th></tr>' +
+    h.slice(-8).reverse().map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.mode)}</td><td><b>${r.score}</b> / ${r.max}</td><td>${r.c} / ${r.w}</td><td>${esc(r.time)}</td></tr>`).join('');
+}
+
+function startTest(mode){
+  const m = MODES[mode], qs = [];
+  m.sets.forEach(id => { const set = SETS.find(s => s.id === id); set.qs.forEach((q, i) => qs.push({set, q, idx:i})); });
+  S = { mode, m, qs, ans: qs.map(() => null), pick: null, status: qs.map(() => 'nv'), time: qs.map(() => 0),
+        cur: 0, left: m.mins * 60, total: m.mins * 60, lastT: Date.now() };
+  $('start').classList.add('hidden'); $('result').classList.add('hidden'); $('exam').classList.remove('hidden');
+  $('examTitle').innerHTML = `${esc(m.name)}<span class="sub">Mock Test 3 · Puzzles &amp; Seating · ${qs.length} questions</span>`;
+  go(0);
+  clearInterval(tick); tick = setInterval(onTick, 1000);
+  updateTimer(); window.scrollTo(0,0);
+}
+function onTick(){
+  const now = Date.now(), dt = Math.round((now - S.lastT) / 1000);
+  if (dt <= 0) return;
+  S.lastT += dt * 1000; S.left = Math.max(0, S.left - dt); S.time[S.cur] += dt;
+  updateTimer(); if (S.left === 0) finish(true);
+}
+function fmt(sec){ const m = Math.floor(sec/60), s = sec%60; return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+function updateTimer(){ $('timer').textContent = fmt(S.left); $('timer').classList.toggle('low', S.left <= 120); }
+const puzNo = set => S.m.sets.indexOf(set.id) + 1;
+const lvl = set => set.level === 'clerk' ? 'Clerk' : 'PO';
+
+function renderTabs(){
+  const levels = [...new Set(S.qs.map(x => x.set.level))];
+  if (levels.length < 2) { $('tabs').innerHTML = `<span class="tab on">${levels[0] === 'clerk' ? 'Clerk Level' : 'PO Level'} · Reasoning</span>`; return; }
+  const curL = S.qs[S.cur].set.level;
+  $('tabs').innerHTML = levels.map(l => `<button class="tab ${l === curL ? 'on' : ''}" data-l="${l}">${l === 'clerk' ? 'Section A · Clerk level' : 'Section B · PO level'}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => go(S.qs.findIndex(x => x.set.level === b.dataset.l)));
+}
+function go(i){
+  if (S.status[S.cur] === 'nv') S.status[S.cur] = 'na';
+  S.cur = i; if (S.status[i] === 'nv') S.status[i] = 'na';
+  S.pick = S.ans[i];
+  renderQ(); renderTabs(); renderPalette();
+}
+function renderQ(){
+  const {set, q} = S.qs[S.cur];
+  const first = S.qs.findIndex(x => x.set === set) + 1;
+  $('dirPane').innerHTML =
+    `<span class="tag">PUZZLE ${puzNo(set)} · ${lvl(set).toUpperCase()} LEVEL</span>
+     <h3>Directions (Q${first}–${first + 4}): Study the following information carefully and answer the questions given below.</h3>
+     ${set.dir.map(p => `<p>${esc(p)}</p>`).join('')}
+     <div class="pyq">📌 ${esc(set.pyq)}</div>`;
+  $('qNo').textContent = `Question ${S.cur + 1}`;
+  $('qSet').textContent = `of ${S.qs.length}`;
+  $('qText').textContent = q.q;
+  $('opts').innerHTML = q.o.map((o, k) => `<button class="opt ${S.pick === k ? 'sel' : ''}" data-k="${k}"><span class="l">${L[k]}</span><span>${esc(o)}</span></button>`).join('');
+  $('opts').querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    S.pick = +b.dataset.k;
+    $('opts').querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', +x.dataset.k === S.pick));
+  });
+  $('btnPrev').disabled = S.cur === 0;
+}
+function renderPalette(){
+  const c = {an:0, na:0, nv:0, mr:0};
+  S.status.forEach(s => { if (s === 'an') c.an++; else if (s === 'na') c.na++; else if (s === 'nv') c.nv++; else c.mr++; });
+  $('cAn').textContent = c.an; $('cNa').textContent = c.na; $('cNv').textContent = c.nv; $('cMr').textContent = c.mr;
+  let html = '', last = null;
+  S.qs.forEach((x, i) => {
+    if (x.set !== last) { if (last) html += '</div>'; html += `<div class="palsec">Puzzle ${puzNo(x.set)} · ${lvl(x.set)}</div><div class="pal">`; last = x.set; }
+    html += `<button class="pb ${S.status[i]} ${i === S.cur ? 'cur' : ''}" data-i="${i}" title="Question ${i + 1}">${i + 1}</button>`;
+  });
+  $('pal').innerHTML = html + '</div>';
+  $('pal').querySelectorAll('.pb').forEach(b => b.onclick = () => go(+b.dataset.i));
+}
+function next(){ if (S.cur < S.qs.length - 1) go(S.cur + 1); else { renderPalette(); renderQ(); } }
+$('btnNext').onclick = () => { S.ans[S.cur] = S.pick; S.status[S.cur] = S.pick === null ? 'na' : 'an'; next(); };
+$('btnMark').onclick = () => { S.ans[S.cur] = S.pick; S.status[S.cur] = S.pick === null ? 'mr' : 'ma'; next(); };
+$('btnClear').onclick = () => { S.pick = null; S.ans[S.cur] = null; S.status[S.cur] = 'na'; renderQ(); renderPalette(); };
+$('btnPrev').onclick = () => { if (S.cur > 0) go(S.cur - 1); };
+$('palToggle').onclick = () => $('palPane').classList.toggle('collapsed');
+$('btnSubmit').onclick = () => {
+  const answered = S.ans.filter(a => a !== null).length;
+  const unsaved = S.pick !== null && S.pick !== S.ans[S.cur];
+  modal(`<h3>Submit the test?</h3>
+    <p>Answered: <b>${answered}</b> of ${S.qs.length}<br>Marked for review: <b>${S.status.filter(s => s === 'mr' || s === 'ma').length}</b><br>Time left: <b>${fmt(S.left)}</b></p>
+    ${unsaved ? '<p style="color:var(--red)">Your selection on the current question is not saved yet. Press "Save &amp; Next" first if you want it to count.</p>' : ''}
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mNo">Back to test</button><button class="btn grn" id="mYes">Submit</button></div>`);
+  $('mNo').onclick = closeModal;
+  $('mYes').onclick = () => { closeModal(); finish(false); };
+};
+function modal(html){ $('modalBox').innerHTML = html; $('modal').classList.remove('hidden'); }
+function closeModal(){ $('modal').classList.add('hidden'); }
+
+function finish(auto){
+  clearInterval(tick);
+  const res = S.qs.map((x, i) => S.ans[i] === null ? 'u' : (S.ans[i] === x.q.a ? 'c' : 'w'));
+  const c = res.filter(r => r === 'c').length, w = res.filter(r => r === 'w').length, u = res.length - c - w;
+  const score = c - 0.25 * w, used = S.total - S.left;
+  S.res = res;
+  try {
+    const h = JSON.parse(localStorage.getItem(HKEY) || '[]');
+    h.push({date: new Date().toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'}), mode: S.m.name, score: +score.toFixed(2), max: S.qs.length, c, w, time: fmt(used)});
+    localStorage.setItem(HKEY, JSON.stringify(h.slice(-30)));
+  } catch(e) {}
+  $('exam').classList.add('hidden'); $('result').classList.remove('hidden');
+  $('resTitle').innerHTML = `${esc(S.m.name)} · Result<span class="sub">${auto ? 'Time over: the test was submitted automatically' : 'Submitted'}</span>`;
+  const pct = Math.max(0, score) / S.qs.length, R = 50, CIRC = 2 * Math.PI * R;
+  const col = pct >= .7 ? 'var(--green)' : pct >= .45 ? 'var(--amber)' : 'var(--red)';
+  $('ring').innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="#e7ebf0" stroke-width="12"/>
+    <circle cx="60" cy="60" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(CIRC * pct).toFixed(1)} ${CIRC.toFixed(1)}" transform="rotate(-90 60 60)"/>
+    <text x="60" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#1c2430">${+score.toFixed(2)}</text>
+    <text x="60" y="78" text-anchor="middle" font-size="12" fill="#5b6675">out of ${S.qs.length}</text>`;
+  const att = c + w;
+  $('stats').innerHTML = [['Correct', c, 'var(--green)'], ['Wrong', w, 'var(--red)'], ['Unattempted', u, 'var(--muted)'],
+    ['Accuracy', att ? Math.round(100 * c / att) + '%' : '–', ''], ['Negative marks', '−' + (0.25 * w).toFixed(2), 'var(--red)'], ['Time used', fmt(used), '']]
+    .map(([k, v, cl]) => `<div class="stat"><div class="k">${k}</div><div class="v" style="color:${cl || 'inherit'}">${v}</div></div>`).join('');
+  let msg, bg;
+  if (pct >= .8) { msg = 'Excellent! You are handling exam-pattern puzzles confidently. Keep timing yourself: in the real exam, aim for about 5–6 minutes per 5-question set.'; bg = 'var(--green-l)'; }
+  else if (pct >= .6) { msg = 'Good attempt. Go through the wrong answers below. Most slips come from left/right with mixed facing and from "counted from the left of…" questions.'; bg = '#fff6e0'; }
+  else if (pct >= .4) { msg = 'Fair. Revise the direction rules (square corners vs middles, south-facing rows, outside-facing tables), read the step-by-step solutions, and retake the test.'; bg = '#fff6e0'; }
+  else { msg = 'Needs more practice. Redraw every solution diagram yourself from the clues, then attempt this mock again after a day.'; bg = 'var(--red-l)'; }
+  if (att && w / att > .35) msg += ' Your wrong-answer rate is high: in the exam, skip a puzzle you cannot settle fully instead of guessing.';
+  $('verdict').style.background = bg; $('verdict').textContent = msg;
+  let rows = '<tr><th>Puzzle</th><th>Level</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Time</th><th>Accuracy</th></tr>';
+  S.m.sets.forEach(id => {
+    const set = SETS.find(s => s.id === id);
+    const ix = S.qs.map((x, i) => x.set === set ? i : -1).filter(i => i >= 0);
+    const cc = ix.filter(i => res[i] === 'c').length, ww = ix.filter(i => res[i] === 'w').length;
+    const t = ix.reduce((s, i) => s + S.time[i], 0), acc = cc + ww ? Math.round(100 * cc / (cc + ww)) : 0;
+    rows += `<tr><td>${puzNo(set)}. ${esc(set.title)}</td><td>${lvl(set)}</td><td>${cc}</td><td>${ww}</td><td>${ix.length - cc - ww}</td><td><b>${(cc - .25 * ww).toFixed(2)}</b></td><td>${fmt(t)}</td>
+      <td><div class="bar"><i style="width:${acc}%;background:${acc >= 70 ? 'var(--green)' : acc >= 40 ? 'var(--amber)' : 'var(--red)'}"></i></div><span style="font-size:12px">${cc + ww ? acc + '%' : '–'}</span></td></tr>`;
+  });
+  $('setTable').innerHTML = rows;
+  document.querySelectorAll('#filter .chip').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderSolutions('all'); window.scrollTo(0,0);
+}
+$('filter').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  $('filter').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); renderSolutions(b.dataset.f);
+});
+function renderSolutions(f){
+  let html = '';
+  S.m.sets.forEach(id => {
+    const set = SETS.find(s => s.id === id);
+    const ix = S.qs.map((x, i) => x.set === set ? i : -1).filter(i => i >= 0);
+    const show = ix.filter(i => f === 'all' || S.res[i] === f);
+    if (!show.length) return;
+    html += `<div class="setsol"><div class="hd">Puzzle ${puzNo(set)} · ${lvl(set)} level: ${esc(set.title)} (Q${ix[0] + 1}–${ix[ix.length - 1] + 1})</div><div class="bd">
+      <details><summary style="cursor:pointer;font-weight:600;color:var(--blue-d)">Show the puzzle text</summary>${set.dir.map(p => `<p style="margin:6px 0">${esc(p)}</p>`).join('')}<div class="pyq">📌 ${esc(set.pyq)}</div></details>
+      <div style="font-weight:700;margin-top:10px">Step-by-step solution</div>
+      <ol class="steps">${set.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="diagram">${diagram(set.diagram)}<div class="cap">${esc(set.diagram.cap)}</div></div>`;
+    show.forEach(i => {
+      const {q} = S.qs[i], a = S.ans[i], r = S.res[i];
+      const badge = r === 'c' ? '<span class="badge c">Correct +1</span>' : r === 'w' ? '<span class="badge w">Wrong −0.25</span>' : '<span class="badge u">Not attempted</span>';
+      html += `<div class="qsol"><div class="qt">Q${i + 1}. ${esc(q.q)} ${badge}<span class="tm">⏱ ${fmt(S.time[i])}</span></div>
+        ${q.o.map((o, k) => `<div class="o ${k === q.a ? 'ok' : (k === a ? 'bad' : '')}">${L[k]}. ${esc(o)}${k === q.a ? ' ✔' : ''}${k === a && k !== q.a ? ' ✘ (your answer)' : ''}${k === a && k === q.a ? ' (your answer)' : ''}</div>`).join('')}
+        <div class="why"><b>Explanation:</b> ${esc(q.e)}</div></div>`;
+    });
+    html += '</div></div>';
+  });
+  $('solutions').innerHTML = html || '<p style="color:var(--muted)">No questions in this category.</p>';
+}
+
+/* ---------------- diagrams ---------------- */
+function diagram(d){
+  if (d.type === 'linear') {
+    if (d.n) {
+      let s = '<div class="lin">';
+      for (let p = 1; p <= d.n; p++) {
+        const name = d.seats[p];
+        s += name ? `<div class="seat">${esc(name)}<span class="ar">↑</span><span class="no">${p}</span></div>`
+                  : `<div class="seat unk">?<span class="ar" style="color:#b9c4d3">↑</span><span class="no">${p}</span></div>`;
+      }
+      return s + '</div>';
+    }
+    return '<div class="lin">' + d.seats.map(([n, f, ex], i) =>
+      `<div class="seat">${esc(n)}<span class="ar">${f === 'N' ? '↑' : '↓'}</span>${ex ? `<span class="ex">${esc(ex)}</span>` : ''}<span class="no">${i + 1}</span></div>`).join('') + '</div>';
+  }
+  if (d.type === 'double') {
+    const row = (arr, ar, lab) => `<div style="display:flex;align-items:center;gap:8px;justify-content:center"><span style="font-size:12px;color:var(--muted);width:56px;text-align:right">${lab}</span><div class="lin">` +
+      arr.map((n, i) => `<div class="seat" style="min-width:52px">${ar === '↑' ? '<span class="ar">↑</span>' : ''}${esc(n)}${ar === '↓' ? '<span class="ar">↓</span>' : ''}<span class="no">${i + 1}</span></div>`).join('') + '</div></div>';
+    return `<div style="font-size:12px;color:var(--muted)">North</div>${row(d.r1, '↓', 'Row 1')}<div style="height:18px;border-left:2px dotted #b9c4d3;width:0;margin:4px auto"></div>${row(d.r2, '↑', 'Row 2')}<div style="font-size:12px;color:var(--muted)">South</div>`;
+  }
+  if (d.type === 'table')
+    return '<table class="grid"><tr>' + d.head.map(x => `<th>${esc(x)}</th>`).join('') + '</tr>' +
+      d.rows.map(r => '<tr>' + r.map(x => `<td>${esc(x)}</td>`).join('') + '</tr>').join('') + '</table>';
+  if (d.type === 'rect') {
+    // seats clockwise: top side left to right, right side, bottom side right to left, left side
+    const n = d.side, G = 80, W = (n + 1) * G + 70, H = 260, x0 = 35 + G, yT = 60, yB = H - 60, pts = [];
+    for (let i = 0; i < n; i++) pts.push([x0 + i * G, yT, 0, -1]);
+    pts.push([W - 35, H / 2, 1, 0]);
+    for (let i = n - 1; i >= 0; i--) pts.push([x0 + i * G, yB, 0, 1]);
+    pts.push([35, H / 2, -1, 0]);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%"><defs>` + [['rc', '#1d4f91'], ['ro', '#c27c0e']].map(([id, c]) =>
+      `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('') +
+      `</defs><rect x="80" y="104" width="${W - 160}" height="${H - 208}" fill="#eef3fa" stroke="#b9c4d3"/><text x="${W / 2}" y="${H / 2 + 4}" text-anchor="middle" font-size="11" fill="#5b6675">centre · ↻ clockwise</text>`;
+    d.seats.forEach(([name, f], i) => {
+      const [x, y, ux, uy] = pts[i], k = f === 'c' ? -1 : 1, c = f === 'c' ? '#1d4f91' : '#c27c0e';
+      s += `<line x1="${x + k * 21 * ux}" y1="${y + k * 21 * uy}" x2="${x + k * 35 * ux}" y2="${y + k * 35 * uy}" stroke="${c}" stroke-width="2" marker-end="url(#${f === 'c' ? 'rc' : 'ro'})"/>
+        <circle cx="${x}" cy="${y}" r="19" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2430">${esc(name)}</text>`;
+    });
+    return s + '</svg>';
+  }
+  if (d.type === 'circle' || d.type === 'square') {
+    const N = d.seats.length, W = 380, cx = W / 2, cy = W / 2, R = 125;
+    let pts;
+    if (d.type === 'circle') pts = d.seats.map((_, i) => { const th = (-90 + i * 360 / N) * Math.PI / 180; return [Math.cos(th), Math.sin(th)]; });
+    else pts = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]].map(([x, y]) => [x * 0.78, y * 0.78]);
+    let s = `<svg viewBox="0 0 ${W} ${W}" width="350" style="max-width:100%">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4f91"/></marker>
+      <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c27c0e"/></marker></defs>`;
+    if (d.type === 'circle') s += `<circle cx="${cx}" cy="${cy}" r="${R - 58}" fill="#eef3fa" stroke="#b9c4d3"/>`;
+    else s += `<rect x="${cx - R * .78 + 30}" y="${cy - R * .78 + 30}" width="${2 * (R * .78 - 30)}" height="${2 * (R * .78 - 30)}" fill="#eef3fa" stroke="#b9c4d3"/>`;
+    s += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12" fill="#5b6675">centre</text><text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="11" fill="#9aa3af">↻ clockwise</text>`;
+    d.seats.forEach(([n, f, ex], i) => {
+      const [px, py] = pts[i];
+      const len = Math.hypot(px, py), ux = px / len, uy = py / len;
+      const x = cx + R * px, y = cy + R * py;
+      const rr = ex ? 27 : 21, col = f === 'c' ? '#1d4f91' : '#c27c0e';
+      // arrow from the seat towards (c) or away from (o) the centre
+      const sx = x + (f === 'c' ? -1 : 1) * (rr + 2) * ux, sy = y + (f === 'c' ? -1 : 1) * (rr + 2) * uy;
+      const ex2 = x + (f === 'c' ? -1 : 1) * (rr + 17) * ux, ey2 = y + (f === 'c' ? -1 : 1) * (rr + 17) * uy;
+      s += `<line x1="${sx}" y1="${sy}" x2="${ex2}" y2="${ey2}" stroke="${col}" stroke-width="2" marker-end="url(#${f === 'c' ? 'ah' : 'ao'})"/>
+        <circle cx="${x}" cy="${y}" r="${rr}" fill="#fff" stroke="${col}" stroke-width="2"/>
+        <text x="${x}" y="${y + (ex ? 0 : 5)}" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2430">${esc(n)}</text>
+        ${ex ? `<text x="${x}" y="${y + 13}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#c27c0e">${esc(ex)}</text>` : ''}`;
+    });
+    return s + '</svg>';
+  }
+  return '';
+}
+
+$('btnRetake').onclick = () => startTest(S.mode);
+const home = () => { $('result').classList.add('hidden'); $('start').classList.remove('hidden'); renderHistory(); window.scrollTo(0,0); };
+$('btnHome').onclick = home; $('btnHome2').onclick = home;
+window.addEventListener('beforeunload', e => { if (!$('exam').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
